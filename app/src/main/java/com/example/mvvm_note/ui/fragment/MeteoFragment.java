@@ -60,6 +60,14 @@ public class MeteoFragment extends Fragment {
                 binding.imageMeteo.setVisibility(View.VISIBLE);
             }
 
+            // Qualité de l'air : mise à jour des textes de la carte
+            viewModel.getQualiteAir().observe(getViewLifecycleOwner(), qualiteAir -> {
+                if (qualiteAir != null) {
+                    binding.textQualiteAir.setText("Qualité de l'air : " + qualiteAir.getAqiLabel());
+                    binding.textPm25.setText(String.format(java.util.Locale.FRANCE, "PM2,5 : %.1f µg/m³", qualiteAir.getPm25()));
+                }
+            });
+
         });
 
         // Erreur : on affiche le message, ou on le masque (null)
