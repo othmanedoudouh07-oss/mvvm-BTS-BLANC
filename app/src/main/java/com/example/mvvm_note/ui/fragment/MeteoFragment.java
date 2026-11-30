@@ -68,6 +68,12 @@ public class MeteoFragment extends Fragment {
                 }
             });
 
+            binding.buttonAvisSeance.setOnClickListener(v -> {
+                NavDirections action =
+                        MeteoFragmentDirections.actionMeteoFragmentToAvisSeanceFragment();
+                NavHostFragment.findNavController(this).navigate(action);
+            });
+
         });
 
         // Erreur : on affiche le message, ou on le masque (null)
