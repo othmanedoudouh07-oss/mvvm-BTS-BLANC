@@ -27,11 +27,14 @@ public interface OpenWeatherService {
             @Query("appid") String apiKey,
             @Query("units") String units,
             @Query("lang") String lang);
-}
+
 
     @GET("air_pollution")
     Call<AirPollution> getAirPollution(
             @Query("lat") double lat,
             @Query("lon") double lon,
             @Query("appid") String apiKey);
+}
+
+
 
