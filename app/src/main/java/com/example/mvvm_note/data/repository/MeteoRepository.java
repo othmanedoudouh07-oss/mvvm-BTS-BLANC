@@ -9,6 +9,7 @@ import com.example.mvvm_note.BuildConfig;
 import com.example.mvvm_note.data.api.OpenWeatherService;
 import com.example.mvvm_note.data.model.Forecast;
 import com.example.mvvm_note.data.model.Weather;
+import com.example.mvvm_note.data.model.AirPollution;
 
 import javax.inject.Inject;
 import javax.inject.Singleton;
@@ -30,6 +31,9 @@ public class MeteoRepository {
     private final MutableLiveData<String> erreur =
             new MutableLiveData<>();
 
+    private final MutableLiveData<AirPollution> qualiteAir =
+            new MutableLiveData<>();
+
     @Inject
     public MeteoRepository(OpenWeatherService service) {
         this.service = service;
@@ -46,6 +50,9 @@ public class MeteoRepository {
         return erreur;
     }
 
+    public LiveData<AirPollution> getQualiteAir() {
+        return qualiteAir;
+    }
 
 
     public void charger(double lat, double lon) {
@@ -105,6 +112,28 @@ public class MeteoRepository {
             @Override
             public void onFailure(Call<Forecast> call,
                                   Throwable t) {
+                erreur.setValue("Échec réseau : " + t.getMessage());
+            }
+        });
+    }
+
+    public void chargerQualiteAir(double lat, double lon) {
+        Call<AirPollution> call = service.getAirPollution(
+                lat, lon, BuildConfig.OWM_API_KEY);
+
+        call.enqueue(new Callback<AirPollution>() {
+            @Override
+            public void onResponse(Call<AirPollution> call, Response<AirPollution> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    qualiteAir.setValue(response.body());
+                    erreur.setValue(null);
+                } else {
+                    erreur.setValue("" + response.code());
+                }
+            }
+
+            @Override
+            public void onFailure(Call<AirPollution> call, Throwable t) {
                 erreur.setValue("Échec réseau : " + t.getMessage());
             }
         });

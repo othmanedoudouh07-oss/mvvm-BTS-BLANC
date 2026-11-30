@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel;
 import com.example.mvvm_note.data.model.Forecast;
 import com.example.mvvm_note.data.model.Weather;
 import com.example.mvvm_note.data.repository.MeteoRepository;
+import com.example.mvvm_note.data.model.AirPollution;
 
 import javax.inject.Inject;
 
@@ -40,7 +41,12 @@ public class MeteoViewModel extends ViewModel {
     public void actualiser() {
         repository.charger(ANNECY_LAT, ANNECY_LON);
         repository.previsionsCinqJours(ANNECY_LAT, ANNECY_LON);
+        repository.chargerQualiteAir(ANNECY_LAT, ANNECY_LON);
 
+    }
+
+    public LiveData<AirPollution> getQualiteAir() {
+        return repository.getQualiteAir();
     }
 }
 
